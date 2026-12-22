@@ -1,3 +1,4 @@
+import os
 import dash
 from dash import dcc, html
 import plotly.express as px
@@ -5,11 +6,10 @@ import pandas as pd
 import psycopg2
 
 DB_CONFIG = {
-    "host": "localhost",
-    "port": 5432,
-    "dbname": "iot_db",
-    "user": "postgres",
-    "password": "YOUR_PASSWORD"
+    "host": os.getenv("PGHOST", "localhost"),
+    "port": os.getenv("PGPORT", "5432"),
+    "dbname": os.getenv("PGDATABASE", "iot_db"),
+    "user": os.getenv("PGUSER", "postgres"),
 }
 
 def run_query(query):
