@@ -1,14 +1,14 @@
+import os
 import paho.mqtt.client as mqtt
 import psycopg2
 import json
 
 # DATABASE CONNECTION
 conn = psycopg2.connect(
-    dbname="iot_db",
-    user="postgres",
-    password="YOUR_PASSWORD",
-    host="localhost",
-    port="5432"
+    dbname=os.getenv("PGDATABASE", "iot_db"),
+    user=os.getenv("PGUSER", "postgres"),
+    host=os.getenv("PGHOST", "localhost"),
+    port=os.getenv("PGPORT", "5432")
 )
 
 conn.autocommit = True
