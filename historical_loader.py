@@ -1,3 +1,4 @@
+import os
 import psycopg2
 from psycopg2.extras import execute_values
 import random
@@ -6,11 +7,10 @@ from datetime import datetime, timedelta
 import time
 
 DB_CONFIG = {
-    "host": "localhost",
-    "port": 5432,
-    "dbname": "iot_db",
-    "user": "postgres",
-    "password": "YOUR_PASSWORD"
+    "host": os.getenv("PGHOST", "localhost"),
+    "port": os.getenv("PGPORT", "5432"),
+    "dbname": os.getenv("PGDATABASE", "iot_db"),
+    "user": os.getenv("PGUSER", "postgres"),
 }
 
 METER_COUNT = 300
